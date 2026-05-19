@@ -1,0 +1,390 @@
+/* ====================
+   情绪治愈宇宙 - 统一视觉设计系统
+   Emotion Healing Universe - Unified Visual Design System
+   ==================== */
+
+/* ==================== 核心设计变量 ==================== */
+:root {
+  /* 马卡龙治愈色系 */
+  --color-mint: #a8e6cf;
+  --color-sky: #b8e0f8;
+  --color-cream: #fff9e6;
+  --color-peach: #ffd3b6;
+  --color-lavender: #e8d5f7;
+  --color-coral: #ffaaa5;
+  --color-yellow: #ffdc95;
+  --color-turquoise: #c1f0e4;
+  
+  /* 主题色 */
+  --color-primary: #87e8de;
+  --color-secondary: #a9d4f5;
+  
+  /* 功能色 */
+  --color-success: #a8e6cf;
+  --color-warning: #ffdc95;
+  --color-error: #ffaaa5;
+  
+  /* 圆角系统 - 统一圆润风格 */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-2xl: 48px;
+  --radius-full: 9999px;
+  
+  /* 阴影系统 - 柔和奶油质感 */
+  --shadow-sm: 0 4px 12px rgba(167, 145, 185, 0.12);
+  --shadow-md: 0 8px 24px rgba(167, 145, 185, 0.18);
+  --shadow-lg: 0 12px 35px rgba(167, 145, 185, 0.22);
+  --shadow-xl: 0 20px 50px rgba(167, 145, 185, 0.28);
+  --shadow-glow: 0 0 30px rgba(135, 232, 222, 0.3);
+  
+  /* 动画时长 */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-slower: 800ms;
+  
+  /* 动画缓动 */
+  --ease-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ==================== 统一圆角类 ==================== */
+.radius-xs { border-radius: var(--radius-xs); }
+.radius-sm { border-radius: var(--radius-sm); }
+.radius-md { border-radius: var(--radius-md); }
+.radius-lg { border-radius: var(--radius-lg); }
+.radius-xl { border-radius: var(--radius-xl); }
+.radius-2xl { border-radius: var(--radius-2xl); }
+.radius-full { border-radius: var(--radius-full); }
+
+/* ==================== 统一卡片样式 ==================== */
+.card-unified {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(252, 248, 243, 0.88));
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(20px);
+  transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.card-unified:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-unified-dark {
+  background: linear-gradient(145deg, rgba(45, 40, 60, 0.9), rgba(35, 30, 45, 0.88));
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.card-unified-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ==================== 统一按钮样式 ==================== */
+.btn-unified {
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 14px;
+  transition: all var(--duration-normal) var(--ease-bounce);
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.btn-unified-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-mint));
+  color: #1a1625;
+  box-shadow: var(--shadow-sm), 0 0 20px rgba(135, 232, 222, 0.3);
+}
+
+.btn-unified-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--shadow-md), 0 0 30px rgba(135, 232, 222, 0.5);
+}
+
+.btn-unified-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-unified-secondary {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(252, 248, 243, 0.8));
+  color: #5a4d61;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-unified-ghost {
+  background: transparent;
+  color: #5a4d61;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+}
+
+.btn-unified-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+/* ==================== 统一输入框样式 ==================== */
+.input-unified {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.8);
+  color: #5a4d61;
+  font-size: 14px;
+  transition: all var(--duration-normal) var(--ease-smooth);
+  outline: none;
+  backdrop-filter: blur(10px);
+}
+
+.input-unified:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(135, 232, 222, 0.2), var(--shadow-sm);
+}
+
+.input-unified::placeholder {
+  color: #a89fad;
+}
+
+.input-unified-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  color: #f0e8f7;
+}
+
+.input-unified-dark:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(135, 232, 222, 0.15);
+}
+
+.input-unified-dark::placeholder {
+  color: #9a8da8;
+}
+
+/* ==================== 统一页面容器 ==================== */
+.page-container {
+  min-height: 100vh;
+  padding: 16px;
+  padding-bottom: 100px;
+}
+
+.page-content {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ==================== 统一标题样式 ==================== */
+.title-unified {
+  font-size: 24px;
+  font-weight: 700;
+  color: #5a4d61;
+  margin-bottom: 8px;
+}
+
+.title-unified-dark {
+  color: #f0e8f7;
+}
+
+.subtitle-unified {
+  font-size: 14px;
+  color: #8a7f8c;
+  margin-bottom: 24px;
+}
+
+.subtitle-unified-dark {
+  color: #c5b8d3;
+}
+
+/* ==================== 统一分隔线 ==================== */
+.divider-unified {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(167, 145, 185, 0.2), transparent);
+  margin: 24px 0;
+}
+
+.divider-unified-dark {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+/* ==================== 统一标签样式 ==================== */
+.tag-unified {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.8);
+  color: #5a4d61;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  transition: all var(--duration-fast) var(--ease-smooth);
+}
+
+.tag-unified:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.tag-unified-dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f0e8f7;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ==================== 统一动画类 ==================== */
+.animate-unified {
+  transition: all var(--duration-normal) var(--ease-smooth);
+}
+
+.animate-bounce-unified {
+  animation: bounceUnified 0.6s var(--ease-bounce);
+}
+
+.animate-pulse-unified {
+  animation: pulseUnified 2s ease-in-out infinite;
+}
+
+.animate-float-unified {
+  animation: floatUnified 3s ease-in-out infinite;
+}
+
+.animate-glow-unified {
+  animation: glowUnified 2s ease-in-out infinite;
+}
+
+/* ==================== 统一滚动条 ==================== */
+.scrollbar-unified::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-unified::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-unified::-webkit-scrollbar-thumb {
+  background: rgba(167, 145, 185, 0.3);
+  border-radius: 3px;
+}
+
+.scrollbar-unified::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 145, 185, 0.5);
+}
+
+/* ==================== 统一模态框样式 ==================== */
+.modal-unified {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.3s var(--ease-smooth);
+}
+
+.modal-content-unified {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: linear-gradient(180deg, #ffffff 0%, #fcf8f5 100%);
+  animation: slideUp 0.4s var(--ease-bounce);
+}
+
+.modal-content-unified-dark {
+  background: linear-gradient(180deg, #1f1c2a 0%, #1a1723 100%);
+}
+
+.modal-handle-unified {
+  width: 40px;
+  height: 4px;
+  background: rgba(167, 145, 185, 0.3);
+  border-radius: 2px;
+  margin: 12px auto;
+}
+
+/* ==================== 统一空状态 ==================== */
+.empty-unified {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.empty-icon-unified {
+  font-size: 64px;
+  margin-bottom: 20px;
+  opacity: 0.6;
+}
+
+.empty-title-unified {
+  font-size: 18px;
+  font-weight: 600;
+  color: #5a4d61;
+  margin-bottom: 8px;
+}
+
+.empty-description-unified {
+  font-size: 14px;
+  color: #8a7f8c;
+  max-width: 280px;
+}
+
+.empty-unified-dark .empty-title-unified {
+  color: #f0e8f7;
+}
+
+.empty-unified-dark .empty-description-unified {
+  color: #c5b8d3;
+}
+
+/* ==================== 统一加载动画 ==================== */
+.loader-unified {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(135, 232, 222, 0.2);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ==================== 统一骨架屏 ==================== */
+.skeleton-unified {
+  background: linear-gradient(
+    90deg,
+    rgba(167, 145, 185, 0.1) 25%,
+    rgba(167, 145, 185, 0.2) 50%,
+    rgba(167, 145, 185, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-unified-dark {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}

@@ -1,0 +1,1357 @@
+/* 梦幻马卡龙治愈系情绪星球 - 全局样式 */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 梦幻马卡龙渐变背景 */
+  background: linear-gradient(180deg, #fef9f3 0%, #f8f6ff 35%, #f0fbf5 70%, #fff8f0 100%);
+  position: relative;
+  color: #5a4d61;
+}
+
+/* 深夜模式背景 */
+.dark body {
+  background: linear-gradient(180deg, #1a1625 0%, #1c1a2d 35%, #171a23 70%, #15131f 100%);
+  color: #f0e8f7;
+}
+
+/* 梦幻发光粒子背景 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  /* 多层发光光晕 */
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(168, 230, 207, 0.3) 0%, transparent 45%),
+    radial-gradient(circle at 80% 20%, rgba(184, 224, 248, 0.35) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(255, 211, 182, 0.3) 0%, transparent 45%),
+    radial-gradient(circle at 10% 70%, rgba(232, 213, 247, 0.25) 0%, transparent 40%);
+  /* 柔和的闪烁动画 */
+  animation: dreamGlow 12s ease-in-out infinite alternate;
+}
+
+/* 深夜模式发光粒子 */
+.dark body::before {
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(168, 230, 207, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 80% 20%, rgba(184, 224, 248, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(255, 211, 182, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 10% 70%, rgba(232, 213, 247, 0.12) 0%, transparent 40%);
+}
+
+/* 梦幻光晕动画 */
+@keyframes dreamGlow {
+  0% {
+    opacity: 0.7;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05) rotate(1deg);
+  }
+  100% {
+    opacity: 0.8;
+    transform: scale(1.02) rotate(-1deg);
+  }
+}
+
+/* 漂浮粒子装饰层 */
+.floating-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* 单个漂浮粒子 */
+.particle {
+  position: absolute;
+  font-size: 1.4rem;
+  opacity: 0.6;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+  animation: floatParticle 15s ease-in-out infinite;
+}
+
+.dark .particle {
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.35));
+  opacity: 0.5;
+}
+
+/* 粒子漂浮动画 */
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0.5;
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px) rotate(5deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-10px) translateX(-8px) rotate(-3deg);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translateY(-30px) translateX(15px) rotate(8deg);
+    opacity: 0.65;
+  }
+}
+
+/* 奶油质感文字渐变 */
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, #5a4d61 0%, #8a7f8c 100%);
+}
+
+.dark .text-gradient {
+  background-image: linear-gradient(135deg, #f0e8f7 0%, #c5b8d3 100%);
+}
+
+/* 呼吸光效 */
+.glow-breathe {
+  animation: glowBreathe 3s ease-in-out infinite;
+}
+
+@keyframes glowBreathe {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(168, 230, 207, 0.4), 0 0 20px rgba(184, 224, 248, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(168, 230, 207, 0.6), 0 0 35px rgba(184, 224, 248, 0.5), 0 0 50px rgba(255, 211, 182, 0.4);
+  }
+}
+
+/* 交互反馈 */
+.active\:scale-98:active { transform: scale(0.98); }
+.active\:scale-95:active { transform: scale(0.95); }
+.active\:scale-90:active { transform: scale(0.9); }
+.active\:scale-85:active { transform: scale(0.85); }
+
+/* 平滑过渡 */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button, a, div {
+  transition-property: color, background-color, border-color, transform, opacity, box-shadow;
+  transition-duration: 250ms;
+}
+
+input, textarea {
+  font-family: inherit;
+  transition: none;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+}
+
+/* 奶油质感毛玻璃 */
+@supports (backdrop-filter: blur(16px)) {
+  .backdrop-blur-xl {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+/* 移动端优化 */
+@media (max-width: 640px) {
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* 萌宠动效 */
+@keyframes pet-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-3deg); }
+}
+@keyframes pet-spin-happy {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(15deg) scale(1.08); }
+  75% { transform: rotate(-15deg) scale(1.08); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+@keyframes pet-comfort {
+  0%, 100% { transform: translateX(0) rotate(-8deg); }
+  50% { transform: translateX(5px) rotate(8deg); }
+}
+@keyframes pet-star-pop {
+  0% { opacity: 0; transform: scale(0.4) translateY(10px); }
+  40% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.6) translateY(-15px); }
+}
+
+.pet-anim-idle {
+  animation: pet-float 3.5s ease-in-out infinite;
+}
+.pet-anim-happy {
+  animation: pet-spin-happy 1.4s ease-in-out infinite;
+}
+.pet-anim-sad {
+  animation: pet-comfort 1.6s ease-in-out infinite;
+}
+@keyframes pet-nuzzle-soft {
+  0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+  50% { transform: translateY(3px) rotate(3deg) scale(1.03); }
+}
+.pet-anim-comfort {
+  animation: pet-nuzzle-soft 2.6s ease-in-out infinite;
+}
+.pet-star {
+  animation: pet-star-pop 1.6s ease-out infinite;
+}
+
+@keyframes pet-blink {
+  0%, 44%, 48%, 100% { transform: scaleY(1); }
+  46% { transform: scaleY(0.06); }
+}
+
+.pet-eye {
+  transform-origin: center;
+  animation: pet-blink 4.5s ease-in-out infinite;
+}
+
+/* 呼吸感按钮 */
+@keyframes breathe-soft {
+  0%, 100% { 
+    transform: scaleY(1); 
+    opacity: 0.95;
+    box-shadow: 0 8px 20px rgba(167, 145, 185, 0.15);
+  }
+  50% { 
+    transform: scaleY(1.02); 
+    opacity: 1;
+    box-shadow: 0 12px 28px rgba(167, 145, 185, 0.22);
+  }
+}
+
+.animate-breathe-soft {
+  animation: breathe-soft 3s ease-in-out infinite;
+}
+
+.page-soft-fade {
+  /* 页面柔和淡入 */
+}
+
+@keyframes particle-pop {
+  0% { opacity: 0; transform: translateY(10px) scale(0.4); }
+  30% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-28px) scale(0.85); }
+}
+
+.particle-pop {
+  animation: particle-pop 1s ease-out forwards;
+}
+
+@keyframes nav-soft-pop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.nav-soft-icon {
+  animation: nav-soft-pop 3.2s ease-in-out infinite;
+}
+
+/* 奶油质感卡片 */
+.macaron-card {
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 
+    0 12px 28px rgba(167, 145, 185, 0.14),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dark .macaron-card {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* 毛绒质感按钮 */
+.fuzzy-button {
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 
+    0 8px 18px rgba(167, 145, 185, 0.18),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.05);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fuzzy-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 12px 26px rgba(167, 145, 185, 0.24),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.05);
+}
+
+.fuzzy-button:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 
+    0 4px 12px rgba(167, 145, 185, 0.18),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.05);
+}
+
+.clay-press {
+  transition: transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.clay-press:active {
+  transform: scale(0.97);
+}
+
+@keyframes clay-rise-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.clay-rise-in {
+  animation: clay-rise-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-3deg); }
+}
+
+.clay-float {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+/* 情绪精灵光晕效果 */
+.emotion-glow {
+  position: relative;
+}
+
+.emotion-glow::before {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 230, 207, 0.35) 0%, transparent 60%);
+  opacity: 0;
+  animation: emotionPulse 2.5s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes emotionPulse {
+  0%, 100% { opacity: 0; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* 天气背景动画 - 晴天 */
+@keyframes sunny-float {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-15px) scale(1.1); opacity: 0.8; }
+}
+
+.floating-particle-sunny {
+  animation: sunny-float 8s ease-in-out infinite;
+}
+
+/* 天气背景动画 - 星空 */
+@keyframes starly-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.5; }
+  25% { transform: scale(1.2) rotate(90deg); opacity: 0.8; }
+  50% { transform: scale(0.9) rotate(180deg); opacity: 0.4; }
+  75% { transform: scale(1.1) rotate(270deg); opacity: 0.7; }
+}
+
+.floating-particle-starry {
+  animation: starly-twinkle 6s ease-in-out infinite;
+}
+
+/* 天气背景动画 - 雨天 */
+@keyframes rainy-fall {
+  0% { transform: translateY(-10px) scale(1); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(60px) scale(0.9); opacity: 0; }
+}
+
+.floating-particle-rainy {
+  animation: rainy-fall 4s ease-in-out infinite;
+}
+
+/* 天气背景动画 - 极光 */
+@keyframes aurora-wave {
+  0%, 100% { transform: translateX(0) translateY(0) scale(1); opacity: 0.4; }
+  33% { transform: translateX(15px) translateY(-10px) scale(1.05); opacity: 0.7; }
+  66% { transform: translateX(-10px) translateY(5px) scale(0.95); opacity: 0.5; }
+}
+
+.floating-particle-aurora {
+  animation: aurora-wave 10s ease-in-out infinite;
+}
+
+/* 极光波浪效果 */
+.aurora-waves {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg,
+      transparent 0%,
+      rgba(135, 232, 222, 0.15) 20%,
+      rgba(232, 213, 247, 0.12) 40%,
+      rgba(184, 224, 248, 0.1) 60%,
+      rgba(168, 230, 207, 0.08) 80%,
+      transparent 100%
+    );
+  animation: auroraShift 15s ease-in-out infinite;
+}
+
+@keyframes auroraShift {
+  0%, 100% {
+    transform: translateY(0) skewX(0deg);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translateY(-20px) skewX(5deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(10px) skewX(-3deg);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translateY(-15px) skewX(2deg);
+    opacity: 0.7;
+  }
+}
+
+/* 极光叠加层 */
+.aurora-overlay {
+  background:
+    linear-gradient(135deg,
+      rgba(135, 232, 222, 0.1) 0%,
+      transparent 50%,
+      rgba(232, 213, 247, 0.1) 100%
+    );
+  animation: auroraOverlayShift 12s ease-in-out infinite alternate;
+}
+
+@keyframes auroraOverlayShift {
+  0% { opacity: 0.4; transform: translateX(-10%) translateY(0); }
+  100% { opacity: 0.7; transform: translateX(10%) translateY(-10%); }
+}
+
+/* 雨滴效果 */
+.rain-drops::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, transparent 0%, rgba(135, 232, 222, 0.3) 50%, transparent 100%);
+  background-size: 2px 20px;
+  animation: rainFall 0.8s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes rainFall {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 20px; }
+}
+
+/* 脉冲发光效果 */
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.9;
+  }
+}
+
+/* 缩放动画 */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* 情绪精灵动画 */
+@keyframes pet-anim-calm {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(-1deg); }
+}
+
+.pet-anim-calm {
+  animation: pet-anim-calm 4s ease-in-out infinite;
+}
+
+@keyframes pet-anim-anxious {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px) rotate(-1deg); }
+  20%, 40%, 60%, 80% { transform: translateX(2px) rotate(1deg); }
+}
+
+.pet-anim-anxious {
+  animation: pet-anim-anxious 1s ease-in-out infinite;
+}
+
+@keyframes pet-tremble {
+  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.7; }
+  25% { transform: translateX(-50%) translateY(-3px); opacity: 1; }
+  50% { transform: translateX(-50%) translateY(0); opacity: 0.7; }
+  75% { transform: translateX(-50%) translateY(-2px); opacity: 1; }
+}
+
+.pet-tremble {
+  animation: pet-tremble 0.8s ease-in-out infinite;
+}
+
+@keyframes pet-calm-ripple {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+.pet-calm-ripple {
+  animation: pet-calm-ripple 3s ease-out infinite;
+}
+
+.pet-calm-ripple-2 {
+  animation: pet-calm-ripple 3s ease-out infinite;
+  animation-delay: 1.5s;
+}
+
+@keyframes pet-glow {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.pet-glow {
+  animation: pet-glow 2.5s ease-in-out infinite;
+}
+
+/* 萌宠交互按钮动画 */
+@keyframes button-soft-press {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.95); }
+}
+
+.button-soft-press:active {
+  animation: button-soft-press 0.2s ease-out;
+}
+
+/* 梦幻小屋背景 */
+.dream-house-bg {
+  background: radial-gradient(ellipse at center, rgba(255, 243, 248, 0.8) 0%, rgba(248, 246, 255, 0.6) 50%, rgba(240, 251, 245, 0.4) 100%);
+}
+
+.dark .dream-house-bg {
+  background: radial-gradient(ellipse at center, rgba(45, 35, 65, 0.8) 0%, rgba(35, 30, 55, 0.6) 50%, rgba(25, 30, 35, 0.4) 100%);
+}
+
+/* ==================== 情绪花园动画 ==================== */
+
+/* 植物摇曳动画 */
+@keyframes plantSway {
+  0%, 100% { transform: rotate(-3deg) translateX(-2px); }
+  50% { transform: rotate(3deg) translateX(2px); }
+}
+
+.animate-plant-sway {
+  animation: plantSway 3s ease-in-out infinite;
+}
+
+/* 天气粒子下落动画 */
+@keyframes weatherFall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(100vh) translateX(var(--drift)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.animate-float-weather {
+  animation: weatherFall linear forwards;
+}
+
+/* 漂浮粒子动画 */
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0.8;
+  }
+  25% {
+    transform: translateY(-15px) translateX(5px) scale(1.1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-25px) translateX(-5px) scale(1);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translateY(-10px) translateX(3px) scale(1.05);
+    opacity: 1;
+  }
+}
+
+.animate-float-particle {
+  animation: floatParticle 2s ease-in-out infinite;
+}
+
+/* 星星闪烁动画 */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+/* 慢速漂浮动画 */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(20px) translateY(-10px);
+  }
+  50% {
+    transform: translateX(10px) translateY(-20px);
+  }
+  75% {
+    transform: translateX(-10px) translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 20s ease-in-out infinite;
+}
+
+/* 极光叠加效果 */
+.aurora-overlay {
+  background: 
+    linear-gradient(45deg, transparent 0%, rgba(168, 230, 207, 0.3) 25%, transparent 50%),
+    linear-gradient(-45deg, transparent 0%, rgba(232, 213, 247, 0.3) 25%, transparent 50%),
+    linear-gradient(135deg, transparent 0%, rgba(184, 224, 248, 0.3) 25%, transparent 50%);
+  background-size: 200% 200%, 200% 200%, 200% 200%;
+  animation: auroraMove 15s ease-in-out infinite;
+}
+
+@keyframes auroraMove {
+  0%, 100% {
+    background-position: 0% 0%, 50% 50%, 100% 100%;
+  }
+  50% {
+    background-position: 100% 100%, 150% 150%, 50% 50%;
+  }
+}
+
+/* 脉冲发光动画 */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.2);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* 缩放进入动画 */
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* 温和弹跳动画 */
+@keyframes bounceGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-bounce-gentle {
+  animation: bounceGentle 1s ease-in-out infinite;
+}
+
+/* 发光呼吸效果 */
+@keyframes glowBreathe {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+    filter: blur(15px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+    filter: blur(20px);
+  }
+}
+
+.glow-breathe {
+  animation: glowBreathe 3s ease-in-out infinite;
+}
+
+/* 情绪发光效果 */
+@keyframes emotionGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+  50% {
+    filter: drop-shadow(0 0 15px currentColor);
+  }
+}
+
+.emotion-glow {
+  animation: emotionGlow 2s ease-in-out infinite;
+}
+
+/* ==================== 同频宇宙动画 ==================== */
+
+/* 星球漂浮动画 */
+@keyframes planetFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-10px);
+  }
+}
+
+/* 星星闪烁动画 */
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* 漂流瓶漂浮动画 */
+@keyframes bottleFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(-5deg) translateX(0);
+  }
+  25% {
+    transform: translate(-50%, -50%) rotate(0deg) translateX(5px);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(5deg) translateX(0);
+  }
+  75% {
+    transform: translate(-50%, -50%) rotate(0deg) translateX(-5px);
+  }
+}
+
+/* 轨道旋转动画 */
+@keyframes orbit {
+  from {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+  to {
+    transform: rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+/* 气泡上升动画 */
+@keyframes bubble {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-8px) translateX(3px);
+    opacity: 0.3;
+  }
+}
+
+.animate-bubble {
+  animation: bubble 2s ease-in-out infinite;
+}
+
+/* 星星微弱闪烁 */
+@keyframes twinkleSubtle {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-twinkle-subtle {
+  animation: twinkleSubtle 3s ease-in-out infinite;
+}
+
+/* 缩放进入动画 */
+@keyframes scaleIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* 底部滑入动画 */
+@keyframes slideUp {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 柔和脉冲动画 */
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 3s ease-in-out infinite;
+}
+
+/* 流星划过动画 */
+@keyframes shootingStar {
+  0% {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(300px) translateY(300px);
+    opacity: 0;
+  }
+}
+
+.animate-shooting-star {
+  animation: shootingStar 2s ease-out forwards;
+}
+
+/* ==================== 统一治愈宇宙动画系统 ==================== */
+
+/* 统一弹跳动画 */
+@keyframes bounceUnified {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-15px); }
+  50% { transform: translateY(-8px); }
+  70% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+.animate-bounce-unified {
+  animation: bounceUnified 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 统一脉冲动画 */
+@keyframes pulseUnified {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-unified {
+  animation: pulseUnified 2s ease-in-out infinite;
+}
+
+/* 统一漂浮动画 */
+@keyframes floatUnified {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    transform: translateY(-8px) translateX(4px);
+  }
+  50% {
+    transform: translateY(-4px) translateX(-4px);
+  }
+  75% {
+    transform: translateY(-12px) translateX(2px);
+  }
+}
+
+.animate-float-unified {
+  animation: floatUnified 3s ease-in-out infinite;
+}
+
+/* 统一发光动画 */
+@keyframes glowUnified {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px currentColor);
+    opacity: 0.8;
+  }
+  50% {
+    filter: drop-shadow(0 0 20px currentColor);
+    opacity: 1;
+  }
+}
+
+.animate-glow-unified {
+  animation: glowUnified 2s ease-in-out infinite;
+}
+
+/* 统一渐入动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* 统一滑入动画 */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 统一缩放动画 */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* 统一旋转动画 */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 0.8s linear infinite;
+}
+
+/* 统一骨架屏闪烁 */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ==================== 统一圆角系统 ==================== */
+.radius-unified-xs { border-radius: 8px; }
+.radius-unified-sm { border-radius: 12px; }
+.radius-unified-md { border-radius: 16px; }
+.radius-unified-lg { border-radius: 24px; }
+.radius-unified-xl { border-radius: 32px; }
+.radius-unified-2xl { border-radius: 48px; }
+.radius-unified-full { border-radius: 9999px; }
+
+/* ==================== 统一卡片样式 ==================== */
+.card-healing {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(252, 248, 243, 0.88));
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(167, 145, 185, 0.18);
+  backdrop-filter: blur(20px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-healing:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(167, 145, 185, 0.22);
+}
+
+.card-healing-dark {
+  background: linear-gradient(145deg, rgba(45, 40, 60, 0.9), rgba(35, 30, 45, 0.88));
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-healing-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ==================== 统一按钮样式 ==================== */
+.btn-healing {
+  padding: 12px 24px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  border: none;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-healing-primary {
+  background: linear-gradient(135deg, #87e8de 0%, #a8e6cf 100%);
+  color: #1a1625;
+  box-shadow: 0 4px 12px rgba(167, 145, 185, 0.12), 0 0 20px rgba(135, 232, 222, 0.3);
+}
+
+.btn-healing-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(167, 145, 185, 0.18), 0 0 30px rgba(135, 232, 222, 0.5);
+}
+
+.btn-healing-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-healing-secondary {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(252, 248, 243, 0.8));
+  color: #5a4d61;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 12px rgba(167, 145, 185, 0.12);
+}
+
+.btn-healing-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(167, 145, 185, 0.18);
+}
+
+.btn-healing-ghost {
+  background: transparent;
+  color: #5a4d61;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+}
+
+.btn-healing-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+/* ==================== 统一输入框样式 ==================== */
+.input-healing {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.8);
+  color: #5a4d61;
+  font-size: 14px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  backdrop-filter: blur(10px);
+}
+
+.input-healing:focus {
+  border-color: #87e8de;
+  box-shadow: 0 0 0 3px rgba(135, 232, 222, 0.2), 0 4px 12px rgba(167, 145, 185, 0.12);
+}
+
+.input-healing::placeholder {
+  color: #a89fad;
+}
+
+.input-healing-dark {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  color: #f0e8f7;
+}
+
+.input-healing-dark:focus {
+  border-color: #87e8de;
+  box-shadow: 0 0 0 3px rgba(135, 232, 222, 0.15);
+}
+
+.input-healing-dark::placeholder {
+  color: #9a8da8;
+}
+
+/* ==================== 统一页面容器 ==================== */
+.page-healing {
+  min-height: 100vh;
+  padding: 16px;
+  padding-bottom: 100px;
+}
+
+.page-content-healing {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ==================== 统一标题样式 ==================== */
+.title-healing {
+  font-size: 24px;
+  font-weight: 700;
+  color: #5a4d61;
+  margin-bottom: 8px;
+}
+
+.title-healing-dark {
+  color: #f0e8f7;
+}
+
+.subtitle-healing {
+  font-size: 14px;
+  color: #8a7f8c;
+  margin-bottom: 24px;
+}
+
+.subtitle-healing-dark {
+  color: #c5b8d3;
+}
+
+/* ==================== 统一标签样式 ==================== */
+.tag-healing {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.8);
+  color: #5a4d61;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  transition: all 0.15s ease;
+}
+
+.tag-healing:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(167, 145, 185, 0.12);
+}
+
+.tag-healing-dark {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f0e8f7;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ==================== 互动按钮悬停效果 */
+.interaction-btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.interaction-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.interaction-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* 对话气泡动画 */
+@keyframes bubble-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.02); }
+}
+
+.bubble-float {
+  animation: bubble-float 3s ease-in-out infinite;
+}
+
+/* 喂食动画 */
+@keyframes feed-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-10px) scale(1.1); }
+  60% { transform: translateY(0) scale(1); }
+  80% { transform: translateY(-5px) scale(1.05); }
+}
+
+.feed-bounce {
+  animation: feed-bounce 0.8s ease-out;
+}
+
+/* 拥抱动画 */
+@keyframes hug-squeeze {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.hug-squeeze {
+  animation: hug-squeeze 0.6s ease-in-out;
+}
+
+/* 摸头动画 */
+@keyframes head-pat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-8px) rotate(-3deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-5px) rotate(2deg); }
+}
+
+.head-pat {
+  animation: head-pat 0.8s ease-in-out;
+}
+
+/* 换装动画 */
+@keyframes outfit-sparkle {
+  0% { transform: scale(0.8) rotate(-10deg); opacity: 0; }
+  50% { transform: scale(1.1) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.outfit-sparkle {
+  animation: outfit-sparkle 0.6s ease-out forwards;
+}
+
+/* 成长阶段指示器动画 */
+@keyframes stage-progress {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.stage-progress {
+  animation: stage-progress 0.4s ease-out forwards;
+}
+
+/* 守护之光动画 */
+@keyframes guardian-glow {
+  0%, 100% { 
+    opacity: 0.4; 
+    box-shadow: 0 0 20px rgba(168, 230, 207, 0.3), 0 0 40px rgba(184, 224, 248, 0.2); 
+  }
+  50% { 
+    opacity: 0.8; 
+    box-shadow: 0 0 30px rgba(168, 230, 207, 0.5), 0 0 60px rgba(184, 224, 248, 0.4), 0 0 80px rgba(232, 213, 247, 0.3); 
+  }
+}
+
+.guardian-glow {
+  animation: guardian-glow 4s ease-in-out infinite;
+}
